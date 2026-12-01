@@ -249,8 +249,14 @@
           history.pushState(null, '', '#' + slug);
         }
       }
-
-      function current() { return (location.hash || '#home').slice(1); }
+      function current() {
+        // Accept #slug and ?page=slug, so the page still resolves if the host
+        // (Google Sites) strips the fragment from the embed URL.
+        var hash = (location.hash || '').slice(1);
+        if (hash) { return hash; }
+        var q = new URLSearchParams(location.search).get('page');
+        return q || 'home';
+      }
 
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('.rail nav a');

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Three pairs, same functions · INT 3106 ePortfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="rail">
+      <div class="tick"></div>
+      <p class="kicker">INT 3106 · ePORTFOLIO</p>
+      <h1>Writing self-check</h1>
+      <p class="sub">Senior 2 argumentative essays, 100–150 words</p>
+      <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="problem.html">Problem</a>
+      <a href="solution.html">Solution</a>
+      <a href="samples.html" aria-current="page">Samples</a>
+      <a href="progress.html">Progress</a>
+      <a href="video.html">Video</a>
+      <a href="limits.html">Limits</a>
+      <a href="genai.html">GenAI</a>
+      </nav>
+    </aside>
+    <main id="main">
+      <p class="page-kicker">CORRECTNESS · SAMPLES</p>
+      <h2>Three pairs, same functions</h2>
+
+      <p>Numbers come from the same Colab functions. Grey is the first text in each pair; green is the second. No pair is a real student script except where a public model essay is named.</p>
+      <h3>1. Low vs high</h3>
+      <p>Watch TTR, connector types, simple-sentence share, clause share.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sample</th><th>Words</th><th>TTR</th><th>Base repeats</th><th>Connectors</th><th>Simple</th><th>Clause</th></tr></thead>
+        <tbody>
+          <tr><td>Low (constructed)</td><td>122</td><td>0.23</td><td>46</td><td>0</td><td>63.6%</td><td>31.8%</td></tr>
+          <tr><td>High (public model)</td><td>101</td><td>0.73</td><td>3</td><td>4</td><td>33.3%</td><td>44.4%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <img class="fig" src="figures/group1_low_vs_high_bars.png" alt="Bar chart: low versus high on ratios and counts" />
+      <img class="fig" src="figures/group1_low_vs_high_radar.png" alt="Radar: curriculum coverage low versus high" />
+      <p class="note">High essay: public model on school uniforms from <a href="https://www.adreep.cn/fw/gao-kao-ying-yu-xie-zuo-bi-bei-5-pian-jing-dian-yi-lun-wen-fan-wen-jie-gou-fen-xi.html">adreep.cn</a>. Low essay: teaching text built from published exam-error notes, not a real script.</p>
+
+      <h3>2. Original vs revised</h3>
+      <p>Watch basic-word repeats down, connector types up, simple-sentence share down.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sample</th><th>Words</th><th>TTR</th><th>Base repeats</th><th>Connectors</th><th>Simple</th><th>Clause</th></tr></thead>
+        <tbody>
+          <tr><td>Original</td><td>100</td><td>0.51</td><td>22</td><td>1</td><td>52.9%</td><td>23.5%</td></tr>
+          <tr><td>Revised</td><td>110</td><td>0.78</td><td>2</td><td>4</td><td>0.0%</td><td>57.1%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <img class="fig" src="figures/group2_original_vs_revised_bars.png" alt="Bar chart: original versus revised" />
+      <img class="fig" src="figures/group2_original_vs_revised_radar.png" alt="Radar: curriculum coverage original versus revised" />
+      <p class="note">Both texts are constructed teaching samples for the demo, not a real student’s draft cycle.</p>
+
+      <h3>3. Two essays, same imagined student</h3>
+      <p>Watch basic-word repeats, connector types, and clause share. The line chart is also on Progress.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sample</th><th>Words</th><th>TTR</th><th>Base repeats</th><th>Connectors</th><th>Simple</th><th>Clause</th></tr></thead>
+        <tbody>
+          <tr><td>Essay 1</td><td>135</td><td>0.27</td><td>42</td><td>0</td><td>87.1%</td><td>9.7%</td></tr>
+          <tr><td>Essay 2</td><td>105</td><td>0.84</td><td>2</td><td>7</td><td>28.6%</td><td>57.1%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <img class="fig" src="figures/group3_same_student_bars.png" alt="Bar chart: essay 1 versus essay 2" />
+      <img class="fig" src="figures/group3_same_student_radar.png" alt="Radar: curriculum coverage essay 1 versus essay 2" />
+      <img class="fig" src="figures/group3_same_student_progress.png" alt="Line chart of repeats, connectors, and clause ratio" />
+      <p class="note">Constructed from the same public error notes. Not a real student file.</p>
+
+    </main>
+  </div>
+</body>
+</html>

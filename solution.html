@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>One linear Colab notebook · INT 3106 ePortfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="rail">
+      <div class="tick"></div>
+      <p class="kicker">INT 3106 · ePORTFOLIO</p>
+      <h1>Writing self-check</h1>
+      <p class="sub">Senior 2 argumentative essays, 100–150 words</p>
+      <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="problem.html">Problem</a>
+      <a href="solution.html" aria-current="page">Solution</a>
+      <a href="samples.html">Samples</a>
+      <a href="progress.html">Progress</a>
+      <a href="video.html">Video</a>
+      <a href="limits.html">Limits</a>
+      <a href="genai.html">GenAI</a>
+      </nav>
+    </aside>
+    <main id="main">
+      <p class="page-kicker">SOLUTION</p>
+      <h2>One linear Colab notebook</h2>
+
+      <p>Cells run top to bottom. Each cell does one job and prints a small result. Analysis still ends in one dictionary, then a table, charts, and notes.</p>
+      <div class="flow">
+        <div class="step"><p class="n">1</p><h3>Paste</h3><p>Essay in triple quotes. Student id and draft number.</p></div>
+        <div class="step"><p class="n">2</p><h3>Parse</h3><p>spaCy en_core_web_sm: tokens, POS, lemmas, dependencies.</p></div>
+        <div class="step alt"><p class="n">3</p><h3>Match</h3><p>Three CSVs: basic words, connectors, curriculum tiers 0 / 1 / 2.</p></div>
+        <div class="step"><p class="n">4</p><h3>Measure</h3><p>One dictionary of lexical and syntactic metrics. No hidden score.</p></div>
+        <div class="step"><p class="n">5</p><h3>Show</h3><p>Table, bars, radar, yellow highlights, 3–5 tips.</p></div>
+        <div class="step alt"><p class="n">6</p><h3>Keep</h3><p>JSON in data/history. A second draft draws a line chart.</p></div>
+      </div>
+      <h3>Wordlists</h3>
+      <ul>
+        <li><strong>base_words.csv</strong> — 21 high-frequency basic words that tend to repeat.</li>
+        <li><strong>connectors.csv</strong> — 37 phrases with a type label (contrast, cause, …).</li>
+        <li><strong>wordlist_standard.csv</strong> — Appendix 2 of the English Curriculum Standards for Senior High Schools (2017 edition, 2025 revision), about 3,100 words, tiers 0 junior / 1 required / 2 elective. Digitised list: <a href="https://github.com/YR7429/english-vocab-cn">english-vocab-cn</a> (CC BY-SA 4.0).</li>
+      </ul>
+      <p>Feedback reports facts: counts in this text, curriculum-tier coverage, and change versus the previous save. There is no cut-off such as “mean length below 12 is weak”.</p>
+
+    </main>
+  </div>
+</body>
+</html>

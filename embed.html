@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A picture of this draft, not a mark · INT 3106 ePortfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* embed.html only. Everything else is the original stylesheet, so the
+       document flow (rail scrolls with the page, grid stretch on mobile)
+       is exactly the same as the standalone pages. */
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel:focus { outline: none; }
+    </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="tick"></div>
+      <p class="kicker">INT 3106 · ePORTFOLIO</p>
+      <h1>Writing self-check</h1>
+      <p class="sub">Senior 2 argumentative essays, 100–150 words</p>
+      <nav aria-label="Site">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#samples">Samples</a>
+        <a href="#progress">Progress</a>
+        <a href="#video">Video</a>
+        <a href="#limits">Limits</a>
+        <a href="#genai">GenAI</a>
+      </nav>
+    </aside>
+    <main id="main">
+    <section class="panel active" data-slug="home" data-label="Home" aria-label="Home">
+<p class="page-kicker">HOME</p>
+      <h2>A picture of this draft, not a mark</h2>
+
+      <p>This ePortfolio is the public record of a Colab tool for Senior 2 English argumentative writing. A student pastes 100–150 words. The notebook returns a table, charts, highlighted basic-word repeats, and 3–5 observable notes. It does not score the essay and does not correct grammar.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>For whom</h3>
+          <p>A Senior 2 student who can run cells top to bottom, and a teacher who wants numbers they can check against the text.</p>
+        </div>
+        <div class="card gold">
+          <h3>What you will find</h3>
+          <p>Problem split into words and sentences. A linear spaCy pipeline. Three sample pairs. A two-essay progress line.</p>
+        </div>
+        <div class="card green">
+          <h3>Out of scope</h3>
+          <p>Automatic grades, grammar repair, LLM-written comments, and genres other than argumentative essays.</p>
+        </div>
+      </div>
+      <p class="note">Course: INT 3106 Introduction to Programming for Language Studies, 2026/27 Sem 1. Colab notebook: <em>link to be added when shared with the lecturer</em>.</p>
+    </section>
+    <section class="panel" data-slug="problem" data-label="Problem" aria-label="Problem">
+<p class="page-kicker">PROBLEM · 25%</p>
+      <h2>Three layers, two measurable questions</h2>
+
+      <p>When Senior 2 students write a short argumentative essay, three things show up in the text. Only the first two are counted. The third is why a self-check exists.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Words</h3>
+          <p>Basic words repeat. Connectors stay in one family. Elective-curriculum words barely appear.</p>
+          <p class="ex">good · important · many · and · I think</p>
+        </div>
+        <div class="card gold">
+          <h3>Sentences</h3>
+          <p>Short simple sentences stack. Clauses and non-finite attempts stay rare in 100–150 words.</p>
+          <p class="ex">Phones are bad. Students play games. Grades go down.</p>
+        </div>
+        <div class="card green">
+          <h3>Self-check</h3>
+          <p>Students cannot see the pattern themselves. They need this draft versus the last one, not a score.</p>
+          <p class="ex">Split into: lexical variety · syntactic complexity</p>
+        </div>
+      </div>
+      <h3>Worked example</h3>
+      <p>The teaching original in the notebook uses <em>think</em> five times and <em>and</em> four times, with one connector type (<em>so</em>) and a mean sentence length of 5.88 words. That is a vocabulary-and-syntax diagnosis, not a grade.</p>
+    </section>
+    <section class="panel" data-slug="solution" data-label="Solution" aria-label="Solution">
+<p class="page-kicker">SOLUTION</p>
+      <h2>One linear Colab notebook</h2>
+
+      <p>Cells run top to bottom. Each cell does one job and prints a small result. Analysis still ends in one dictionary, then a table, charts, and notes.</p>
+      <div class="flow">
+        <div class="step"><p class="n">1</p><h3>Paste</h3><p>Essay in triple quotes. Student id and draft number.</p></div>
+        <div class="step"><p class="n">2</p><h3>Parse</h3><p>spaCy en_core_web_sm: tokens, POS, lemmas, dependencies.</p></div>
+        <div class="step alt"><p class="n">3</p><h3>Match</h3><p>Three CSVs: basic words, connectors, curriculum tiers 0 / 1 / 2.</p></div>
+        <div class="step"><p class="n">4</p><h3>Measure</h3><p>One dictionary of lexical and syntactic metrics. No hidden score.</p></div>
+        <div class="step"><p class="n">5</p><h3>Show</h3><p>Table, bars, radar, yellow highlights, 3–5 tips.</p></div>
+        <div class="step alt"><p class="n">6</p><h3>Keep</h3><p>JSON in data/history. A second draft draws a line chart.</p></div>
+      </div>
+      <h3>Wordlists</h3>
+      <ul>
+        <li><strong>base_words.csv</strong> — 21 high-frequency basic words that tend to repeat.</li>
+        <li><strong>connectors.csv</strong> — 37 phrases with a type label (contrast, cause, …).</li>
+        <li><strong>wordlist_standard.csv</strong> — Appendix 2 of the English Curriculum Standards for Senior High Schools (2017 edition, 2025 revision), about 3,100 words, tiers 0 junior / 1 required / 2 elective. Digitised list: <a href="https://github.com/YR7429/english-vocab-cn">english-vocab-cn</a> (CC BY-SA 4.0).</li>
+      </ul>
+      <p>Feedback reports facts: counts in this text, curriculum-tier coverage, and change versus the previous save. There is no cut-off such as “mean length below 12 is weak”.</p>
+    </section>
+    <section class="panel" data-slug="samples" data-label="Samples" aria-label="Samples">
+<p class="page-kicker">CORRECTNESS · SAMPLES</p>
+      <h2>Three pairs, same functions</h2>
+
+      <p>Numbers come from the same Colab functions. Grey is the first text in each pair; green is the second. No pair is a real student script except where a public model essay is named.</p>
+      <h3>1. Low vs high</h3>
+      <p>Watch TTR, connector types, simple-sentence share, clause share.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sample</th><th>Words</th><th>TTR</th><th>Base repeats</th><th>Connectors</th><th>Simple</th><th>Clause</th></tr></thead>
+        <tbody>
+          <tr><td>Low (constructed)</td><td>122</td><td>0.23</td><td>46</td><td>0</td><td>63.6%</td><td>31.8%</td></tr>
+          <tr><td>High (public model)</td><td>101</td><td>0.73</td><td>3</td><td>4</td><td>33.3%</td><td>44.4%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <img class="fig" src="figures/group1_low_vs_high_bars.png" alt="Bar chart: low versus high on ratios and counts" />
+      <img class="fig" src="figures/group1_low_vs_high_radar.png" alt="Radar: curriculum coverage low versus high" />
+      <p class="note">High essay: public model on school uniforms from <a href="https://www.adreep.cn/fw/gao-kao-ying-yu-xie-zuo-bi-bei-5-pian-jing-dian-yi-lun-wen-fan-wen-jie-gou-fen-xi.html">adreep.cn</a>. Low essay: teaching text built from published exam-error notes, not a real script.</p>
+
+      <h3>2. Original vs revised</h3>
+      <p>Watch basic-word repeats down, connector types up, simple-sentence share down.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sample</th><th>Words</th><th>TTR</th><th>Base repeats</th><th>Connectors</th><th>Simple</th><th>Clause</th></tr></thead>
+        <tbody>
+          <tr><td>Original</td><td>100</td><td>0.51</td><td>22</td><td>1</td><td>52.9%</td><td>23.5%</td></tr>
+          <tr><td>Revised</td><td>110</td><td>0.78</td><td>2</td><td>4</td><td>0.0%</td><td>57.1%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <img class="fig" src="figures/group2_original_vs_revised_bars.png" alt="Bar chart: original versus revised" />
+      <img class="fig" src="figures/group2_original_vs_revised_radar.png" alt="Radar: curriculum coverage original versus revised" />
+      <p class="note">Both texts are constructed teaching samples for the demo, not a real student’s draft cycle.</p>
+
+      <h3>3. Two essays, same imagined student</h3>
+      <p>Watch basic-word repeats, connector types, and clause share. The line chart is also on Progress.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sample</th><th>Words</th><th>TTR</th><th>Base repeats</th><th>Connectors</th><th>Simple</th><th>Clause</th></tr></thead>
+        <tbody>
+          <tr><td>Essay 1</td><td>135</td><td>0.27</td><td>42</td><td>0</td><td>87.1%</td><td>9.7%</td></tr>
+          <tr><td>Essay 2</td><td>105</td><td>0.84</td><td>2</td><td>7</td><td>28.6%</td><td>57.1%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <img class="fig" src="figures/group3_same_student_bars.png" alt="Bar chart: essay 1 versus essay 2" />
+      <img class="fig" src="figures/group3_same_student_radar.png" alt="Radar: curriculum coverage essay 1 versus essay 2" />
+      <img class="fig" src="figures/group3_same_student_progress.png" alt="Line chart of repeats, connectors, and clause ratio" />
+      <p class="note">Constructed from the same public error notes. Not a real student file.</p>
+    </section>
+    <section class="panel" data-slug="progress" data-label="Progress" aria-label="Progress">
+<p class="page-kicker">PROGRESS</p>
+      <h2>The same imagined student, twice</h2>
+
+      <p>The notebook writes one JSON per run. Two saved essays draw this line chart. The drop is basic-word repeats; the rise is connector types and clause share.</p>
+      <table>
+        <thead><tr><th></th><th>Essay 1</th><th>Essay 2</th></tr></thead>
+        <tbody>
+          <tr><td>Base-word repeats</td><td>42</td><td>2</td></tr>
+          <tr><td>Connector types</td><td>0</td><td>7</td></tr>
+          <tr><td>Clause share</td><td>9.7%</td><td>57.1%</td></tr>
+          <tr><td>TTR</td><td>0.27</td><td>0.84</td></tr>
+        </tbody>
+      </table>
+      <img class="fig" src="figures/group3_same_student_progress.png" alt="Line chart of repeats, connectors, and clause ratio across two essays" />
+      <img class="fig" src="figures/group3_same_student_bars.png" alt="Bar comparison of essay 1 and essay 2" />
+      <p class="note">Triggers such as “repeats ≥ 3” only decide whether a sentence is printed. They are not a grade boundary.</p>
+    </section>
+    <section class="panel" data-slug="video" data-label="Video" aria-label="Video">
+<p class="page-kicker">VIDEO · 20%</p>
+      <h2>Five minutes, not a code walkthrough</h2>
+
+      <p>The walkthrough uses the slide deck. It explains the problem, the pipeline, and one before/after pair. It does not read the notebook line by line.</p>
+      <div class="placeholder">
+        YouTube embed goes here after the public upload (≤ 5 minutes). Until then this page is a marked gap, not a finished artefact.
+      </div>
+      <p class="note">The submitted PPT will carry the live ePortfolio URL on the last slide.</p>
+    </section>
+    <section class="panel" data-slug="limits" data-label="Limits" aria-label="Limits">
+<p class="page-kicker">LIMITS</p>
+      <h2>What the numbers refuse to say</h2>
+
+      <ul>
+        <li>The tool does not replace a teacher’s mark.</li>
+        <li>It does not check grammar, spelling, or argument quality.</li>
+        <li>spaCy’s simple-sentence rule uses finite-verb tags and clause dependencies. <em>be</em> as AUX is not counted as a lexical verb — a simplification, written in the notebook comments.</li>
+        <li>Low, original, and both “same student” texts are teaching samples built from published exam-error notes. Only the high essay is a public model text.</li>
+      </ul>
+      <h3>Thanks</h3>
+      <p>Curriculum list via <a href="https://github.com/YR7429/english-vocab-cn">english-vocab-cn</a> (CC BY-SA 4.0). spaCy <code>en_core_web_sm</code>. Course brief: INT 3106, EdUHK.</p>
+    </section>
+    <section class="panel" data-slug="genai" data-label="GenAI" aria-label="GenAI">
+<p class="page-kicker">GENAI DISCLOSURE</p>
+      <h2>What the model did, and what it did not</h2>
+
+      <p>A large language model was used for brainstorming, research, and outlining. The submitted notebook was written as small functions with line comments in the Chinese version and function comments in the English version. Sample numbers on this site were produced by running those functions, not by asking a model for scores.</p>
+      <p>The model did not generate the core feedback sentences as free prose. Tips are filled from fixed templates plus counts from the dictionary.</p>
+    </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+      var links = Array.prototype.slice.call(document.querySelectorAll('.rail nav a'));
+      var base = 'INT 3106 ePortfolio';
+
+      function slugOf(p) { return p.getAttribute('data-slug'); }
+
+      function show(slug, remember) {
+        var target = null;
+        panels.forEach(function (p) {
+          var on = slugOf(p) === slug;
+          p.classList.toggle('active', on);
+          if (on) { target = p; }
+        });
+        if (!target) { return show('home', remember); }
+
+        links.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + slug;
+          if (on) { a.setAttribute('aria-current', 'page'); }
+          else { a.removeAttribute('aria-current'); }
+        });
+
+        document.title = target.getAttribute('data-label') + ' · ' + base;
+        window.scrollTo(0, 0);
+        if (remember && location.hash !== '#' + slug) {
+          history.replaceState(null, '', '#' + slug);
+        }
+      }
+
+      function current() { return (location.hash || '#home').slice(1); }
+
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('.rail nav a');
+        if (!a) { return; }
+        e.preventDefault();
+        show(a.getAttribute('href').slice(1), true);
+      });
+
+      window.addEventListener('hashchange', function () { show(current(), false); });
+      show(current(), false);
+    })();
+    </script>
+</body>
+</html>

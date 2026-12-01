@@ -1,0 +1,37 @@
+{
+  "contract": "../DESIGN.md — Google Sites ePortfolio preview: cream/ink editorial, eight pages, Problem and Samples scannable, Video marked partial until YouTube exists.",
+  "targetViewports": ["1440x900", "390x844"],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Skip link present; nav uses aria-current; headings h1 in rail and h2 per page; gold focus outline on links; contrast ink on cream and gold on ink."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "At 390px the ink rail stacks above content and nav wraps; cards become one column under 820px. At 1440px rail stays 220px left."
+  },
+  "contentStates": {
+    "loading": { "status": "not-applicable", "reason": "Static HTML pages, no async fetch." },
+    "empty": { "status": "not-applicable", "reason": "Portfolio always has copy; no empty list." },
+    "error": { "status": "not-applicable", "reason": "No forms or live API." },
+    "partial": { "status": "pass", "evidence": "Video page uses a dashed placeholder naming the missing YouTube embed; Home notes the Colab URL is still to be added." },
+    "success": { "status": "pass", "evidence": "Samples page shows live tables and PNGs for the three pairs." },
+    "permission": { "status": "not-applicable", "reason": "Public static pages, no auth." }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "eport-home-1440.png",
+      "observation": "Home: ink rail, gold tick, three job cards with rust stripe. Nav lists eight pages."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "eport-samples-1440.png",
+      "observation": "Samples: low vs high table (122/101 words) and bar chart with English Low/High legends."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "eport-home-390.png",
+      "observation": "Mobile home: rail on top, wrapped nav, heading wraps to two lines, cards stack."
+    }
+  ]
+}

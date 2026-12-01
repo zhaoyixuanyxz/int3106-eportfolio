@@ -208,26 +208,45 @@
       var base = 'INT 3106 ePortfolio';
 
       function slugOf(p) { return p.getAttribute('data-slug'); }
+      function panelFor(slug) {
+        for (var i = 0; i < panels.length; i++) {
+          if (slugOf(panels[i]) === slug) { return panels[i]; }
+        }
+        return null;
+      }
+      function activePanel() {
+        for (var i = 0; i < panels.length; i++) {
+          if (panels[i].classList.contains('active')) { return panels[i]; }
+        }
+        return null;
+      }
 
       function show(slug, remember) {
-        var target = null;
-        panels.forEach(function (p) {
-          var on = slugOf(p) === slug;
-          p.classList.toggle('active', on);
-          if (on) { target = p; }
-        });
-        if (!target) { return show('home', remember); }
+        var target = panelFor(slug);
+        // Unknown hash (the skip link's #main, for instance): keep the current
+        // page. Only fall back to Home on first load, when nothing is active.
+        if (!target) {
+          if (activePanel()) { return; }
+          target = panelFor('home');
+          slug = 'home';
+        }
+
+        panels.forEach(function (p) { p.classList.toggle('active', p === target); });
 
         links.forEach(function (a) {
-          var on = a.getAttribute('href') === '#' + slug;
-          if (on) { a.setAttribute('aria-current', 'page'); }
-          else { a.removeAttribute('aria-current'); }
+          if (a.getAttribute('href') === '#' + slug) {
+            a.setAttribute('aria-current', 'page');
+          } else {
+            a.removeAttribute('aria-current');
+          }
         });
 
         document.title = target.getAttribute('data-label') + ' · ' + base;
         window.scrollTo(0, 0);
         if (remember && location.hash !== '#' + slug) {
-          history.replaceState(null, '', '#' + slug);
+          // pushState, not replaceState: each nav item must be a real history
+          // entry so the browser Back button returns to the previous page.
+          history.pushState(null, '', '#' + slug);
         }
       }
 
@@ -240,7 +259,21 @@
         show(a.getAttribute('href').slice(1), true);
       });
 
-      window.addEventListener('hashchange', function () { show(current(), false); });
+      // Links in the copy point at other sites. Inside the host frame those
+      // would replace the portfolio, so send them to a new tab instead.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || a.closest('.rail')) { return; }
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) === '#' || a.target === '_blank') { return; }
+        a.target = '_blank';
+        a.rel = 'noopener';
+      });
+
+      // pushState does not fire hashchange, so Back/Forward arrive as popstate.
+      function syncFromHash() { show(current(), false); }
+      window.addEventListener('hashchange', syncFromHash);
+      window.addEventListener('popstate', syncFromHash);
       show(current(), false);
     })();
     </script>

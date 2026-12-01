@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>What the numbers refuse to say · INT 3106 ePortfolio</title>
   <link rel="stylesheet" href="styles.css" />
+  <script>
+  // Detect the host frame before first paint of the rail, so no menu flashes.
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('framed-boot');
+  }
+</script>
+<style>
+  html.framed-boot body .rail { display: none; }
+  html.framed-boot body .shell { display: block; }
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,5 +50,13 @@
 
     </main>
   </div>
+<script>
+  if (window.self !== window.top) {
+    var s = document.createElement('link');
+    s.rel = 'stylesheet';
+    s.href = 'framed.css';
+    document.head.appendChild(s);
+  }
+</script>
 </body>
 </html>

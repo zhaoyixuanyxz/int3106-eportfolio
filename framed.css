@@ -2,10 +2,18 @@
 /* framed.css - added by build_eportfolio_publish.py.
    Loaded only when this page is inside an iframe (see the loader below).
    Google Sites already provides a page menu, so the rail is removed here and
-   the cream content becomes the whole page. */
-body.framed .rail { display: none; }
-body.framed .shell { display: block; }
-body.framed main { padding-right: 56px; padding-left: 56px; }
+   the cream content is centred in the frame.
+
+   Keyed on html.framed-boot, which <head> sets before first paint, so the
+   layout is already correct when the stylesheet arrives. */
+html.framed-boot body .rail { display: none; }
+html.framed-boot body .shell { display: block; }
+html.framed-boot body main {
+  margin-left: auto;
+  margin-right: auto;
+  padding-right: 48px;
+  padding-left: 48px;
+}
 @media (max-width: 820px) {
-  body.framed main { padding-right: 18px; padding-left: 18px; }
+  html.framed-boot body main { padding-right: 18px; padding-left: 18px; }
 }

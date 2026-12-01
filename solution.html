@@ -6,7 +6,7 @@
   <title>One linear Colab notebook · INT 3106 ePortfolio</title>
   <link rel="stylesheet" href="styles.css" />
   <script>
-  // Detect the host frame before first paint of the rail, so no menu flashes.
+  // Detect the host frame before first paint, so no menu flashes.
   if (window.self !== window.top) {
     document.documentElement.classList.add('framed-boot');
   }
@@ -59,7 +59,7 @@
     </main>
   </div>
 <script>
-  if (window.self !== window.top) {
+  if (document.documentElement.classList.contains('framed-boot')) {
     var s = document.createElement('link');
     s.rel = 'stylesheet';
     s.href = 'framed.css';
